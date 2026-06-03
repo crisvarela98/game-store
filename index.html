@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Game Store</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand">
+          <img src="/milogo.jpg" alt="varelaweb logo" class="logo" />
+          <div class="brand-text">
+            <h1>varelaweb</h1>
+            <p>Juegos independientes — descarga y comparte tus builds</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="adminBtn" class="small-btn">Admin</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="upload">
+        <h2>Subir juego</h2>
+        <div id="uploadFormContainer" class="hidden">
+        <form id="uploadForm">
+          <label>Nombre<br /><input type="text" id="title" required /></label>
+          <label>Descripción<br /><textarea id="description" rows="3"></textarea></label>
+          <label>Categorías (elige varias)<br />
+            <select id="categories" multiple size="4">
+              <option value="Arcade">Arcade</option>
+              <option value="Puzzle">Puzzle</option>
+              <option value="Action">Acción</option>
+              <option value="Strategy">Estrategia</option>
+              <option value="Casual">Casual</option>
+              <option value="Simulation">Simulación</option>
+              <option value="Sports">Deportes</option>
+              <option value="Educational">Educativo</option>
+            </select>
+          </label>
+          <label>Package name (ej: com.tudominio.juego)<br /><input type="text" id="packageName" /></label>
+          <label>Versión (versionName)<br /><input type="text" id="versionName" placeholder="1.0.0" /></label>
+          <label>Imagen (jpg/png)<br /><input type="file" id="image" accept="image/*" required/></label>
+          <label>APK (.aab recomendado)<br /><input type="file" id="apk" accept=".apk,.aab" required/></label>
+          <button type="submit">Subir</button>
+        </form>
+        <div id="uploadStatus"></div>
+        <button id="closeAdmin" class="small-btn" style="margin-top:8px">Cerrar panel</button>
+        </div>
+        <div id="uploadHiddenHint" class="hint">El panel de subida está oculto. Pulsa <strong>Admin</strong> arriba para acceder.</div>
+      </section>
+
+    <div id="adminModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Acceso Admin</h3>
+        <p>Introduce la contraseña para mostrar el panel de subida.</p>
+        <input id="adminPassword" type="password" placeholder="Contraseña" />
+        <div style="margin-top:8px">
+          <button id="adminSubmit" class="small-btn">Entrar</button>
+          <button id="adminCancel" class="small-btn">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+      <section id="list">
+        <h2>Juegos</h2>
+        <div id="games"></div>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
